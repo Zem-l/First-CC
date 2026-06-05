@@ -1,56 +1,38 @@
-/* ═══════════════════════════════════════════
-   Deep Blue Tech — 暗色深蓝科技风主题
-   ═══════════════════════════════════════════ */
-
+/* CSS 变量 - 主题系统 */
 :root {
-  /* 背景层次 */
-  --bg-primary: #060b1f;
-  --bg-secondary: #0d1330;
-  --bg-card: #111840;
-  --bg-card-hover: #161f4a;
-  --bg-input: #0a1030;
-
-  /* 文字 */
-  --text-primary: #e0e6ff;
-  --text-secondary: #7885b5;
-  --text-dim: #4a5580;
-
-  /* 强调色 — 电光蓝 */
-  --accent: #00b4ff;
-  --accent-hover: #00d0ff;
-  --accent-glow: rgba(0, 180, 255, 0.35);
-  --accent-strong-glow: rgba(0, 180, 255, 0.55);
-  --accent-light: rgba(0, 180, 255, 0.08);
-  --accent-gradient: linear-gradient(135deg, #00b4ff, #00e5ff);
-
-  /* 次要色 */
-  --success: #00e5a0;
-  --success-glow: rgba(0, 229, 160, 0.3);
-  --warning: #ffb444;
-  --warning-glow: rgba(255, 180, 68, 0.3);
-
-  /* 进度环 */
-  --progress-track: #1a2358;
-  --progress-fill: #00b4ff;
-  --progress-glow: drop-shadow(0 0 8px rgba(0, 180, 255, 0.5));
-
-  /* 边框与阴影 */
-  --border-color: rgba(0, 180, 255, 0.12);
-  --border-focus: rgba(0, 180, 255, 0.35);
-  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 8px 40px rgba(0, 180, 255, 0.06);
-  --shadow-glow: 0 0 20px rgba(0, 180, 255, 0.15);
-
-  /* 毛玻璃 */
-  --glass-bg: rgba(13, 19, 48, 0.88);
-  --glass-border: rgba(0, 180, 255, 0.1);
-
-  /* 过渡 */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-card: #ffffff;
+  --text-primary: #1a1a2e;
+  --text-secondary: #666680;
+  --accent: #ff6b6b;
+  --accent-hover: #ff5252;
+  --accent-light: #ff6b6b15;
+  --progress-track: #e8e8f0;
+  --progress-fill: #ff6b6b;
+  --border-color: #e0e0e8;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --shadow-lg: rgba(0, 0, 0, 0.15);
   --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ═══════════ 全局 ═══════════ */
+[data-theme="dark"] {
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-card: #1e2a4a;
+  --text-primary: #e8e8f0;
+  --text-secondary: #a0a0b8;
+  --accent: #ff7a7a;
+  --accent-hover: #ff6a6a;
+  --accent-light: #ff7a7a20;
+  --progress-track: #2d2d44;
+  --progress-fill: #ff7a7a;
+  --border-color: #3a3a50;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --shadow-lg: rgba(0, 0, 0, 0.4);
+}
+
+/* 全局样式 */
 * {
   margin: 0;
   padding: 0;
@@ -60,29 +42,10 @@
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
   background: var(--bg-primary);
-  background-image:
-    radial-gradient(ellipse 80% 60% at 50% -20%, rgba(0, 180, 255, 0.06), transparent),
-    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(0, 180, 255, 0.03), transparent);
   color: var(--text-primary);
   min-height: 100vh;
-  transition: background 0.5s ease;
+  transition: background var(--transition), color var(--transition);
   overflow: hidden;
-}
-
-/* 全局扫描线叠加 (subtle CRT vibe) */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.015) 2px,
-    rgba(0, 0, 0, 0.015) 4px
-  );
-  pointer-events: none;
-  z-index: 9999;
 }
 
 .app-container {
@@ -94,102 +57,93 @@ body::before {
   position: relative;
 }
 
-/* ═══════════ 头部 ═══════════ */
+/* 头部 */
 .header {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   width: 100%;
   max-width: 600px;
-  margin-bottom: 8px;
+  margin-bottom: 30px;
   padding: 0 10px;
-  position: relative;
 }
 
 .logo {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 0px;
+  gap: 12px;
 }
 
-.logo h1 {
+.tomato-icon {
+  width: 40px;
+  height: 40px;
+  color: var(--accent);
+}
+
+.header h1 {
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--text-primary);
-  letter-spacing: 0.08em;
-  text-shadow: 0 0 30px var(--accent-glow);
-}
-
-.subtitle {
-  font-size: 0.78rem;
-  color: var(--text-dim);
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  margin-top: 4px;
 }
 
 .theme-toggle {
-  display: none;
+  background: var(--bg-secondary);
+  border: none;
+  border-radius: 12px;
+  padding: 10px;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* ═══════════ 统计面板 ═══════════ */
+.theme-toggle:hover {
+  background: var(--bg-card);
+  transform: scale(1.05);
+}
+
+.sun-icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* 统计面板 */
 .stats-panel {
   display: flex;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 20px;
+  margin-bottom: 30px;
 }
 
 .stat-card {
   background: var(--bg-card);
-  border: 1px solid var(--border-color);
   border-radius: 16px;
-  padding: 18px 28px;
+  padding: 20px 30px;
   text-align: center;
-  box-shadow: var(--shadow);
+  box-shadow: 0 4px 12px var(--shadow);
   transition: all var(--transition);
   min-width: 120px;
-  position: relative;
-  overflow: hidden;
-}
-
-.stat-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 16px;
-  opacity: 0;
-  background: radial-gradient(circle at 50% 0%, rgba(0, 180, 255, 0.08), transparent 70%);
-  transition: opacity var(--transition);
 }
 
 .stat-card:hover {
   transform: translateY(-2px);
-  border-color: var(--border-focus);
-  box-shadow: var(--shadow-lg), var(--shadow-glow);
-}
-
-.stat-card:hover::before {
-  opacity: 1;
+  box-shadow: 0 6px 20px var(--shadow-lg);
 }
 
 .stat-label {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--text-secondary);
   margin-bottom: 8px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .stat-value {
   font-size: 1.75rem;
   font-weight: 700;
   color: var(--text-primary);
-  text-shadow: 0 0 12px var(--accent-glow);
-  font-variant-numeric: tabular-nums;
 }
 
-/* ═══════════ 主内容 ═══════════ */
+/* 主内容区域 */
 .main-content {
   display: flex;
   flex-direction: column;
@@ -198,48 +152,43 @@ body::before {
   max-width: 600px;
 }
 
-/* ═══════════ 模式选择器 ═══════════ */
+/* 模式选择器 */
 .mode-selector {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   margin-bottom: 20px;
   background: var(--bg-secondary);
-  padding: 5px;
-  border-radius: 14px;
-  border: 1px solid var(--border-color);
+  padding: 6px;
+  border-radius: 16px;
 }
 
 .mode-btn {
-  padding: 9px 20px;
-  border: 1px solid transparent;
-  border-radius: 11px;
-  font-size: 0.85rem;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
   color: var(--text-secondary);
   background: transparent;
   transition: all var(--transition);
-  letter-spacing: 0.04em;
 }
 
 .mode-btn:hover {
   color: var(--text-primary);
-  background: rgba(0, 180, 255, 0.06);
 }
 
 .mode-btn.active {
-  background: var(--accent-light);
+  background: var(--bg-card);
   color: var(--accent);
-  border-color: rgba(0, 180, 255, 0.2);
-  box-shadow: 0 0 14px var(--accent-glow);
-  text-shadow: 0 0 8px var(--accent-glow);
+  box-shadow: 0 2px 8px var(--shadow);
 }
 
-/* ═══════════ 任务输入 ═══════════ */
+/* 任务输入 */
 .task-input-container {
   display: flex;
   gap: 8px;
-  margin-bottom: 36px;
+  margin-bottom: 40px;
   width: 100%;
   max-width: 400px;
 }
@@ -247,68 +196,64 @@ body::before {
 .task-input {
   flex: 1;
   padding: 12px 16px;
-  border: 1px solid var(--border-color);
+  border: 2px solid var(--border-color);
   border-radius: 12px;
-  font-size: 0.9rem;
-  background: var(--bg-input);
+  font-size: 0.95rem;
+  background: var(--bg-card);
   color: var(--text-primary);
   transition: all var(--transition);
   outline: none;
-  letter-spacing: 0.03em;
-}
-
-.task-input::placeholder {
-  color: var(--text-dim);
 }
 
 .task-input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-light), 0 0 16px var(--accent-glow);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.task-input::placeholder {
+  color: var(--text-secondary);
 }
 
 .set-task-btn {
   padding: 12px 20px;
-  border: 1px solid var(--accent);
+  border: none;
   border-radius: 12px;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  background: transparent;
-  color: var(--accent);
+  background: var(--accent);
+  color: white;
   transition: all var(--transition);
-  letter-spacing: 0.05em;
 }
 
 .set-task-btn:hover {
-  background: var(--accent);
-  color: #060b1f;
-  box-shadow: 0 0 20px var(--accent-glow);
+  background: var(--accent-hover);
+  transform: scale(1.02);
 }
 
-/* ═══════════ 计时器 ═══════════ */
+/* 计时器 */
 .timer-container {
   position: relative;
   width: 280px;
   height: 280px;
-  margin-bottom: 36px;
+  margin-bottom: 40px;
 }
 
 .progress-ring {
   transform: rotate(-90deg);
   width: 100%;
   height: 100%;
-  filter: var(--progress-glow);
 }
 
 .progress-ring__track {
   stroke: var(--progress-track);
-  stroke-width: 6;
+  stroke-width: 8;
   fill: none;
 }
 
 .progress-ring__circle {
-  stroke: url(#blueGradient);
-  stroke-width: 6;
+  stroke: var(--progress-fill);
+  stroke-width: 8;
   fill: none;
   stroke-linecap: round;
   stroke-dasharray: 565.48;
@@ -330,29 +275,21 @@ body::before {
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
-  text-shadow: 0 0 20px var(--accent-glow);
-  transition: text-shadow var(--transition);
-}
-
-.timer-container.running .time-text {
-  text-shadow: 0 0 30px var(--accent-strong-glow), 0 0 60px var(--accent-glow);
 }
 
 .task-label {
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   color: var(--text-secondary);
   max-width: 200px;
   margin: 0 auto;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  letter-spacing: 0.04em;
 }
 
-/* ═══════════ 控制按钮 ═══════════ */
+/* 控制按钮 */
 .controls {
   display: flex;
   gap: 16px;
@@ -363,110 +300,94 @@ body::before {
   padding: 16px 32px;
   border: none;
   border-radius: 16px;
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 8px;
   transition: all var(--transition);
-  letter-spacing: 0.05em;
-  position: relative;
 }
 
 .control-btn svg {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
 }
 
 .start-btn {
-  background: var(--accent-gradient);
-  color: #060b1f;
+  background: var(--accent);
+  color: white;
   padding: 16px 40px;
-  box-shadow: 0 4px 24px var(--accent-glow);
 }
 
 .start-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 32px var(--accent-strong-glow);
-}
-
-.start-btn:active {
-  transform: translateY(0);
+  background: var(--accent-hover);
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px var(--accent-light);
 }
 
 .pause-btn {
-  background: linear-gradient(135deg, #ffb444, #ffd070);
-  color: #1a1200;
+  background: #ffd93d;
+  color: #1a1a2e;
   padding: 16px 40px;
-  box-shadow: 0 4px 24px var(--warning-glow);
 }
 
 .pause-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 32px rgba(255, 180, 68, 0.5);
+  background: #ffcc00;
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(255, 217, 61, 0.3);
 }
 
 .reset-btn {
-  background: var(--bg-card);
-  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
   padding: 16px;
-  border: 1px solid var(--border-color);
 }
 
 .reset-btn:hover {
-  background: var(--bg-card-hover);
-  color: var(--text-primary);
-  border-color: var(--border-focus);
-  box-shadow: 0 0 16px var(--accent-glow);
-  transform: translateY(-2px);
+  background: var(--bg-card);
+  transform: scale(1.05);
 }
 
-/* ═══════════ 设置浮动按钮 ═══════════ */
+/* 设置按钮 */
 .settings-btn {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  bottom: 20px;
+  right: 20px;
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  border: 1px solid var(--border-color);
+  border: none;
   background: var(--bg-card);
   color: var(--text-secondary);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow);
+  box-shadow: 0 4px 12px var(--shadow);
   transition: all var(--transition);
-  z-index: 998;
 }
 
 .settings-btn:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: rotate(90deg) scale(1.08);
-  box-shadow: 0 0 24px var(--accent-glow);
+  background: var(--accent);
+  color: white;
+  transform: scale(1.1) rotate(90deg);
 }
 
 .settings-btn svg {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
 }
 
-/* ═══════════ 设置面板 ═══════════ */
+/* 设置面板 */
 .settings-panel {
   position: fixed;
   top: 0;
-  right: -420px;
+  right: -400px;
   width: 380px;
   height: 100%;
-  background: var(--glass-bg);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border-left: 1px solid var(--glass-border);
-  box-shadow: -8px 0 40px rgba(0, 0, 0, 0.5);
+  background: var(--bg-card);
+  box-shadow: -4px 0 20px var(--shadow-lg);
   transition: right var(--transition);
   z-index: 1000;
   display: flex;
@@ -482,24 +403,22 @@ body::before {
   justify-content: space-between;
   align-items: center;
   padding: 24px;
-  border-bottom: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .settings-header h2 {
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--text-primary);
 }
 
 .close-btn {
   background: none;
-  border: 1px solid var(--border-color);
-  font-size: 1.2rem;
+  border: none;
+  font-size: 1.5rem;
   color: var(--text-secondary);
   cursor: pointer;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -508,10 +427,8 @@ body::before {
 }
 
 .close-btn:hover {
-  background: var(--bg-card-hover);
-  color: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 0 12px var(--accent-glow);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
 }
 
 .settings-content {
@@ -521,19 +438,17 @@ body::before {
 }
 
 .setting-item {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .setting-label {
   display: block;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 12px;
-  letter-spacing: 0.04em;
 }
 
-/* 滑块 */
 .duration-slider {
   width: 100%;
   margin-bottom: 8px;
@@ -542,7 +457,6 @@ body::before {
   background: var(--progress-track);
   outline: none;
   -webkit-appearance: none;
-  appearance: none;
 }
 
 .duration-slider::-webkit-slider-thumb {
@@ -551,71 +465,60 @@ body::before {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--accent-gradient);
+  background: var(--accent);
   cursor: pointer;
-  box-shadow: 0 0 12px var(--accent-glow), 0 2px 8px rgba(0, 0, 0, 0.4);
-  transition: all var(--transition-fast);
+  box-shadow: 0 2px 6px var(--shadow);
+  transition: transform 0.2s;
 }
 
 .duration-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.25);
-  box-shadow: 0 0 20px var(--accent-strong-glow), 0 2px 12px rgba(0, 0, 0, 0.5);
+  transform: scale(1.2);
 }
 
 .duration-value {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--accent);
-  text-shadow: 0 0 8px var(--accent-glow);
 }
 
-/* 开关 */
 .toggle-btn {
   padding: 10px 24px;
-  border: 1px solid var(--border-color);
-  border-radius: 10px;
-  font-size: 0.85rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  background: var(--bg-secondary);
+  background: var(--progress-track);
   color: var(--text-secondary);
   transition: all var(--transition);
-  letter-spacing: 0.04em;
 }
 
 .toggle-btn.active {
   background: var(--accent);
-  color: #060b1f;
-  border-color: var(--accent);
-  box-shadow: 0 0 14px var(--accent-glow);
+  color: white;
 }
 
 .toggle-btn:hover {
-  transform: translateY(-1px);
+  transform: scale(1.02);
 }
 
 .shortcut-info {
-  font-size: 0.82rem;
-  color: var(--text-dim);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
   background: var(--bg-secondary);
-  padding: 12px 16px;
-  border-radius: 10px;
+  padding: 12px;
+  border-radius: 8px;
   display: inline-block;
-  border: 1px solid var(--border-color);
-  letter-spacing: 0.03em;
-  font-family: 'SF Mono', 'Consolas', 'Monaco', monospace;
 }
 
-/* ═══════════ 遮罩层 ═══════════ */
+/* 遮罩层 */
 .settings-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(4, 8, 24, 0.6);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
   opacity: 0;
   visibility: hidden;
   transition: all var(--transition);
@@ -627,7 +530,7 @@ body::before {
   visibility: visible;
 }
 
-/* ═══════════ 响应式 ═══════════ */
+/* 响应式 */
 @media (max-width: 640px) {
   .timer-container {
     width: 240px;
@@ -635,21 +538,16 @@ body::before {
   }
 
   .time-text {
-    font-size: 3.2rem;
+    font-size: 3.5rem;
   }
 
   .stats-panel {
-    gap: 10px;
+    gap: 12px;
   }
 
   .stat-card {
-    padding: 14px 20px;
+    padding: 16px 24px;
     min-width: 100px;
-    border-radius: 14px;
-  }
-
-  .stat-value {
-    font-size: 1.4rem;
   }
 
   .settings-panel {
@@ -660,51 +558,18 @@ body::before {
   .settings-panel.open {
     right: 0;
   }
-
-  .control-btn {
-    padding: 14px 24px;
-    font-size: 0.9rem;
-  }
-
-  .mode-btn {
-    padding: 8px 14px;
-    font-size: 0.8rem;
-  }
 }
 
-/* ═══════════ 动画 ═══════════ */
-
-/* 运行时的数字呼吸发光 */
-@keyframes glow-pulse {
+/* 动画 */
+@keyframes pulse {
   0%, 100% {
-    text-shadow: 0 0 20px var(--accent-glow);
+    transform: translate(-50%, -50%) scale(1);
   }
   50% {
-    text-shadow: 0 0 40px var(--accent-strong-glow), 0 0 80px var(--accent-glow);
+    transform: translate(-50%, -50%) scale(1.02);
   }
 }
 
-.timer-container.running .time-text {
-  animation: glow-pulse 2.5s ease-in-out infinite;
-}
-
-/* 进度环脉冲 */
-@keyframes ring-pulse {
-  0%, 100% {
-    filter: drop-shadow(0 0 6px rgba(0, 180, 255, 0.4));
-  }
-  50% {
-    filter: drop-shadow(0 0 14px rgba(0, 180, 255, 0.7));
-  }
-}
-
-.timer-container.running .progress-ring {
-  animation: ring-pulse 2.5s ease-in-out infinite;
-}
-
-/* 完成闪光 */
-@keyframes completion-flash {
-  0% { filter: drop-shadow(0 0 10px rgba(0, 229, 160, 0.6)); }
-  50% { filter: drop-shadow(0 0 30px rgba(0, 229, 160, 1)); }
-  100% { filter: drop-shadow(0 0 10px rgba(0, 229, 160, 0.6)); }
+.timer-container.running .timer-display {
+  animation: pulse 2s ease-in-out infinite;
 }
