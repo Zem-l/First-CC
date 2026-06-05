@@ -1,0 +1,21 @@
+{
+  "name": "pomodoro-timer",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "clean": "tauri clean"
+  },
+  "keywords": ["pomodoro", "timer", "tauri", "desktop"],
+  "author": "",
+  "license": "MIT",
+  "description": "A beautiful Pomodoro timer desktop app built with Tauri",
+  "dependencies": {},
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "@tauri-apps/plugin-notification": "^2.0.0",
+    "@tauri-apps/plugin-store": "^2.0.0"
+  }
+}
