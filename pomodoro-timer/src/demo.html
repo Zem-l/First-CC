@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>深度专注 — 番茄时钟</title>
+  <title>ABYSSAL FOCUS — 深海指挥舱</title>
   <link rel="stylesheet" href="style.css">
   <style>
     /* Demo 独特布局覆盖 */
@@ -17,9 +17,9 @@
     .app-container {
       max-width: 500px;
       padding: 40px 20px;
-      border-radius: 24px;
-      background: var(--bg-card);
-      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 0 60px rgba(0, 180, 255, 0.06);
+      border-radius: 4px;
+      background: var(--bg-panel);
+      box-shadow: 0 8px 50px rgba(0, 0, 0, 0.6), 0 0 50px rgba(77, 201, 246, 0.04), inset 0 1px 0 rgba(255,255,255,0.02);
       border: 1px solid var(--border-color);
     }
 
@@ -102,7 +102,7 @@
     <!-- 头部 -->
     <header class="header">
       <div class="logo">
-        <h1>深度专注</h1>
+        <h1>ABYSSAL FOCUS</h1>
       </div>
       <button id="theme-toggle" class="theme-toggle" aria-label="切换主题">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -141,9 +141,10 @@
     <div class="timer-container">
       <svg class="progress-ring" viewBox="0 0 200 200">
           <defs>
-            <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#00b4ff"/>
-              <stop offset="100%" stop-color="#00e5ff"/>
+            <linearGradient id="abyssGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4dc9f6"/>
+              <stop offset="60%" stop-color="#7df9ff"/>
+              <stop offset="100%" stop-color="#b8f5ff"/>
             </linearGradient>
           </defs>
           <circle class="progress-ring__track" cx="100" cy="100" r="90" fill="none"/>
